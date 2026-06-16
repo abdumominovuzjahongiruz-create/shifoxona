@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSanat Klinikasi — Xususiy Kasalxona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --navy: #0A2540;
+            --navy-mid: #163a5f;
+            --teal: #00C9A7;
+            --teal-light: #e6faf7;
+            --blue: #1a6fdc;
+            --blue-soft: #e8f1fd;
+            --white: #ffffff;
+            --off-white: #F5F8FF;
+            --gray-50: #F8FAFC;
+            --gray-100: #EEF2F7;
+            --gray-200: #DDE3EE;
+            --gray-400: #9AAABB;
+            --gray-600: #5A6B82;
+            --gray-800: #2D3A4A;
+            --red: #e53e3e;
+            --red-soft: #fff5f5;
+            --green: #059669;
+            --green-soft: #d1fae5;
+            --amber: #d97706;
+            --amber-soft: #fef3c7;
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --shadow-sm: 0 1px 4px rgba(10,37,64,0.08);
+            --shadow: 0 4px 16px rgba(10,37,64,0.10);
+            --shadow-lg: 0 12px 40px rgba(10,37,64,0.14);
+            --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', Arial, sans-serif; background: var(--off-white); color: var(--gray-800); line-height: 1.6; }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            background: var(--navy);
+            color: rgba(255,255,255,0.75);
+            padding: 9px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            letter-spacing: 0.01em;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 20px; }
+        .topbar-item { display: flex; align-items: center; gap: 6px; }
+        .topbar-item i { color: var(--teal); font-size: 13px; }
+        .topbar a { color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color var(--transition); }
+        .topbar a:hover { color: var(--teal); }
+        .topbar-right { display: flex; gap: 16px; }
+
+        /* ── HEADER ── */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-100);
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 68px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 12px rgba(10,37,64,0.06);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo-mark {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 20px;
+            box-shadow: 0 4px 12px rgba(10,37,64,0.25);
+        }
+        .logo-text h1 { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+        .logo-text span { font-size: 11px; color: var(--gray-400); font-weight: 400; }
+
+        .nav { display: flex; gap: 2px; }
+        .nav a {
+            font-size: 13px; font-weight: 500; color: var(--gray-600);
+            text-decoration: none; padding: 8px 14px; border-radius: var(--radius-sm);
+            transition: all var(--transition); white-space: nowrap;
+        }
+        .nav a:hover, .nav a.active { color: var(--navy); background: var(--blue-soft); }
+
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .btn-ghost {
+            background: none; border: 1.5px solid var(--gray-200); color: var(--gray-600);
+            padding: 9px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-ghost:hover { border-color: var(--navy); color: var(--navy); background: var(--gray-50); }
+        .btn-main {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+            color: white; border: none; padding: 10px 20px; border-radius: var(--radius-sm);
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; gap: 7px; transition: all var(--transition);
+            box-shadow: 0 4px 14px rgba(26,111,220,0.35); font-family: 'Inter', sans-serif;
+        }
+        .btn-main:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,111,220,0.4); }
+        .btn-danger {
+            background: var(--red); color: white; border: none; padding: 10px 16px;
+            border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-danger:hover { background: #c53030; transform: translateY(-1px); }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(140deg, var(--navy) 0%, #0d3468 55%, #0a4a6e 100%);
+            padding: 72px 32px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -80px; right: -80px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(0,201,167,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; bottom: -100px; left: 30%;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(26,111,220,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 48px; align-items: center; position: relative; z-index: 1; }
+        .hero-content { flex: 1; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(0,201,167,0.15); color: var(--teal);
+            border: 1px solid rgba(0,201,167,0.3);
+            font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px;
+            margin-bottom: 20px; letter-spacing: 0.05em; text-transform: uppercase;
+        }
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px; font-weight: 700; color: white;
+            line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.02em;
+        }
+        .hero h2 em { font-style: normal; color: var(--teal); }
+        .hero-desc { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 32px; max-width: 480px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-btn-primary {
+            background: var(--teal); color: var(--navy); border: none;
+            padding: 14px 26px; border-radius: var(--radius-sm);
+            font-size: 14px; font-weight: 800; cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            transition: all var(--transition); font-family: 'Inter', sans-serif;
+            box-shadow: 0 6px 20px rgba(0,201,167,0.35);
+        }
+        .hero-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,201,167,0.45); }
+        .hero-btn-outline {
+            background: rgba(255,255,255,0.1); color: white;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            padding: 14px 24px; border-radius: var(--radius-sm);
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            transition: all var(--transition); font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(8px);
+        }
+        .hero-btn-outline:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); }
+
+        /* ── QUICK CARD ── */
+        .hero-card {
+            flex: 0 0 300px;
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-lg);
+        }
+        .hero-card-title {
+            font-size: 15px; font-weight: 700; color: var(--navy);
+            margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+        }
+        .hero-card-title i { color: var(--teal); font-size: 18px; }
+        .field-group { margin-bottom: 12px; }
+        .field-group label { display: block; font-size: 11px; font-weight: 700; color: var(--gray-400); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+        .field-group select, .field-group input {
+            width: 100%; padding: 11px 14px;
+            border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+            font-size: 13px; font-family: 'Inter', sans-serif; outline: none; color: var(--gray-800);
+            transition: border-color var(--transition); background: var(--gray-50);
+        }
+        .field-group select:focus, .field-group input:focus { border-color: var(--blue); background: white; }
+        .quick-submit {
+            width: 100%; background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: white; border: none; padding: 13px; border-radius: var(--radius-sm);
+            font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 4px;
+            font-family: 'Inter', sans-serif; transition: all var(--transition);
+            box-shadow: 0 4px 14px rgba(26,111,220,0.3);
+        }
+        .quick-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,111,220,0.4); }
+
+        /* ── STATS ── */
+        .stats-band {
+            background: white;
+            border-bottom: 1px solid var(--gray-100);
+            padding: 0 32px;
+        }
+        .stats-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4,1fr);
+        }
+        .stat-cell {
+            padding: 28px 24px;
+            text-align: center;
+            border-right: 1px solid var(--gray-100);
+            position: relative;
+        }
+        .stat-cell:last-child { border-right: none; }
+        .stat-num {
+            font-size: 32px; font-weight: 900; color: var(--navy);
+            letter-spacing: -0.03em; line-height: 1;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            /* -webkit-background-clip: text; -webkit-text-fill-color: transparent; */
+        }
+        .stat-label { font-size: 12px; color: var(--gray-400); margin-top: 5px; font-weight: 500; }
+        .stat-accent { display: block; width: 28px; height: 3px; background: var(--teal); border-radius: 2px; margin: 8px auto 0; }
+
+        /* ── SECTIONS ── */
+        .section { padding: 64px 32px; }
+        .section-alt { background: white; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; }
+        .section-head-left .eyebrow { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+        .section-head h2 { font-size: 26px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+        .see-all { font-size: 13px; color: var(--blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+        .see-all:hover { color: var(--navy); }
+
+        /* ── SERVICES ── */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 14px; }
+        .svc-card {
+            background: white; border: 1.5px solid var(--gray-100);
+            border-radius: var(--radius-lg); padding: 24px 20px;
+            text-align: center; cursor: pointer;
+            transition: all var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .svc-card::before {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 3px; background: var(--teal); transform: scaleX(0);
+            transform-origin: left; transition: transform var(--transition);
+        }
+        .svc-card:hover { border-color: var(--teal); box-shadow: var(--shadow); transform: translateY(-3px); }
+        .svc-card:hover::before { transform: scaleX(1); }
+        .svc-icon-wrap {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin: 0 auto 14px;
+        }
+        .ic-blue { background: var(--blue-soft); color: var(--blue); }
+        .ic-teal { background: var(--teal-light); color: #00a085; }
+        .ic-purple { background: #eeebff; color: #6c4fea; }
+        .ic-amber { background: var(--amber-soft); color: var(--amber); }
+        .svc-card h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+        .svc-card p { font-size: 11px; color: var(--gray-400); line-height: 1.4; }
+
+        /* ── DOCTORS ── */
+        .doc-search-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .doc-search-input {
+            flex: 1; min-width: 200px; padding: 11px 16px;
+            border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+            font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            background: white; color: var(--gray-800); transition: border-color var(--transition);
+        }
+        .doc-search-input:focus { border-color: var(--blue); }
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+        .chip {
+            padding: 7px 16px; border-radius: 24px; font-size: 12px; font-weight: 600;
+            border: 1.5px solid var(--gray-200); color: var(--gray-600);
+            cursor: pointer; transition: all var(--transition); background: white;
+        }
+        .chip:hover, .chip.active { background: var(--navy); color: white; border-color: var(--navy); }
+        .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap: 16px; }
+        .doc-card {
+            background: white; border: 1.5px solid var(--gray-100);
+            border-radius: var(--radius-lg); overflow: hidden;
+            transition: all var(--transition); position: relative;
+        }
+        .doc-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--gray-200); }
+        .doc-photo-area {
+            height: 120px; position: relative;
+            background: linear-gradient(135deg, var(--blue-soft), #d0e8ff);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .doc-photo-area i { font-size: 52px; color: var(--blue); opacity: 0.7; }
+        .doc-avail {
+            position: absolute; top: 10px; right: 10px;
+            font-size: 10px; font-weight: 700;
+            padding: 3px 9px; border-radius: 20px;
+            letter-spacing: 0.03em;
+        }
+        .avail-yes { background: var(--green-soft); color: var(--green); }
+        .avail-no { background: var(--amber-soft); color: var(--amber); }
+        .doc-body { padding: 16px; }
+        .doc-body h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+        .doc-spec { font-size: 11px; color: var(--blue); font-weight: 600; margin-bottom: 10px; }
+        .doc-meta-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .doc-exp { font-size: 11px; color: var(--gray-400); display: flex; align-items: center; gap: 3px; }
+        .doc-rating { font-size: 11px; font-weight: 700; color: var(--amber); display: flex; align-items: center; gap: 3px; }
+        .doc-price { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 12px; }
+        .doc-book {
+            width: 100%; background: var(--blue-soft); color: var(--blue);
+            border: none; padding: 9px; border-radius: var(--radius-sm);
+            font-size: 12px; font-weight: 700; cursor: pointer;
+            transition: all var(--transition); font-family: 'Inter', sans-serif;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
+        }
+        .doc-book:hover { background: var(--blue); color: white; }
+        .doc-book:disabled { opacity: 0.4; cursor: not-allowed; }
+        .no-results { text-align: center; padding: 60px 20px; color: var(--gray-400); font-size: 14px; }
+        .no-results i { font-size: 40px; display: block; margin-bottom: 10px; opacity: 0.4; }
+
+        /* ── PHARMACY ── */
+        .pharm-search {
+            display: flex; gap: 12px; margin-bottom: 24px;
+        }
+        .pharm-input {
+            flex: 1; padding: 11px 16px;
+            border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+            font-size: 13px; font-family: 'Inter', sans-serif; outline: none; background: white;
+            transition: border-color var(--transition);
+        }
+        .pharm-input:focus { border-color: var(--blue); }
+        .meds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
+        .med-card {
+            background: white; border: 1.5px solid var(--gray-100);
+            border-radius: var(--radius-lg); padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: all var(--transition);
+        }
+        .med-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+        .med-cat {
+            display: inline-flex; font-size: 10px; font-weight: 700;
+            padding: 3px 9px; border-radius: 20px; margin-bottom: 10px;
+            background: var(--teal-light); color: #008f73; letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        .med-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+        .med-desc { font-size: 11px; color: var(--gray-400); line-height: 1.5; margin-bottom: 14px; }
+        .med-foot { display: flex; justify-content: space-between; align-items: center; }
+        .med-price { font-size: 14px; font-weight: 800; color: var(--navy); }
+        .med-buy {
+            background: var(--navy); color: white; border: none;
+            padding: 7px 14px; border-radius: var(--radius-sm);
+            font-size: 11px; font-weight: 700; cursor: pointer;
+            transition: all var(--transition); font-family: 'Inter', sans-serif;
+        }
+        .med-buy:hover { background: var(--blue); transform: scale(1.05); }
+
+        /* ── NEWS ── */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; }
+        .news-card {
+            background: white; border: 1.5px solid var(--gray-100);
+            border-radius: var(--radius-lg); overflow: hidden;
+            cursor: pointer; transition: all var(--transition);
+        }
+        .news-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+        .news-thumb {
+            height: 90px; display: flex; align-items: center; justify-content: center; font-size: 36px;
+        }
+        .bg-teal { background: var(--teal-light); color: #00a085; }
+        .bg-purple { background: #eeebff; color: #6c4fea; }
+        .bg-amber { background: var(--amber-soft); color: var(--amber); }
+        .news-body { padding: 16px; }
+        .news-tag {
+            font-size: 10px; font-weight: 700; color: var(--blue);
+            background: var(--blue-soft); padding: 3px 9px; border-radius: 20px;
+            display: inline-block; margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        .news-body h3 { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 6px; }
+        .news-body p { font-size: 12px; color: var(--gray-400); line-height: 1.5; }
+
+        /* ── CONTACT BAND ── */
+        .contact-band {
+            background: var(--navy);
+            padding: 40px 32px;
+        }
+        .contact-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .contact-card {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-lg); padding: 20px 24px;
+            display: flex; align-items: center; gap: 14px; flex: 1; min-width: 200px;
+            transition: background var(--transition); cursor: default;
+        }
+        .contact-card:hover { background: rgba(255,255,255,0.13); }
+        .contact-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: rgba(0,201,167,0.15); color: var(--teal);
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            flex-shrink: 0;
+        }
+        .contact-icon.red { background: rgba(229,62,62,0.15); color: #fc8181; }
+        .contact-text p { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+        .contact-text strong { font-size: 14px; font-weight: 700; color: white; }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: #071825;
+            padding: 56px 32px 32px;
+            color: rgba(255,255,255,0.5);
+        }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+        .footer-brand h4 { font-size: 16px; font-weight: 800; color: white; margin-bottom: 10px; }
+        .footer-brand p { font-size: 12px; line-height: 1.7; max-width: 220px; }
+        .footer-col h5 { font-size: 12px; font-weight: 700; color: white; margin-bottom: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+        .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 8px; transition: color var(--transition); cursor: pointer; }
+        .footer-col a:hover { color: var(--teal); }
+        .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 0 auto 24px; max-width: 1100px; }
+        .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; flex-wrap: wrap; gap: 8px; }
+        .footer-bottom span { color: rgba(255,255,255,0.3); }
+        .footer-teal { color: var(--teal); cursor: pointer; font-weight: 600; }
+        .footer-teal:hover { text-decoration: underline; }
+
+        /* ── FLOATING EMERGENCY ── */
+        .float-emergency {
+            position: fixed; bottom: 28px; right: 28px;
+            background: var(--red); color: white; border: none;
+            padding: 14px 22px; border-radius: 50px;
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            box-shadow: 0 6px 20px rgba(229,62,62,0.45);
+            display: flex; align-items: center; gap: 8px; z-index: 999;
+            font-family: 'Inter', sans-serif; transition: all var(--transition);
+            animation: heartbeat 2.5s ease infinite;
+        }
+        .float-emergency:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(229,62,62,0.5); }
+        @keyframes heartbeat {
+            0%,100% { box-shadow: 0 6px 20px rgba(229,62,62,0.45); }
+            50% { box-shadow: 0 8px 28px rgba(229,62,62,0.65); }
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+            background: var(--navy); color: white; padding: 12px 24px; border-radius: 12px;
+            font-size: 13px; font-weight: 600; z-index: 9999; opacity: 0;
+            transition: opacity 0.3s; pointer-events: none;
+            display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 8px 24px rgba(10,37,64,0.3);
+        }
+        .toast.show { opacity: 1; }
+        .toast.success { background: #059669; }
+        .toast.error { background: var(--red); }
+
+        /* ── MODALS ── */
+        .overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(7,24,37,0.65); z-index: 1000;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-box {
+            background: white; border-radius: var(--radius-xl);
+            width: 95%; max-width: 680px; max-height: 92vh;
+            overflow-y: auto; box-shadow: var(--shadow-lg);
+        }
+        .modal-head {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 22px 26px 18px; border-bottom: 1px solid var(--gray-100);
+            position: sticky; top: 0; background: white; z-index: 10; border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+        .modal-head h2 { font-size: 17px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 9px; }
+        .modal-head h2 i { color: var(--blue); }
+        .modal-close {
+            width: 34px; height: 34px; border-radius: 10px; background: var(--gray-100);
+            border: none; font-size: 20px; cursor: pointer; color: var(--gray-600);
+            display: flex; align-items: center; justify-content: center; transition: all var(--transition);
+        }
+        .modal-close:hover { background: var(--gray-200); color: var(--navy); }
+        .modal-body { padding: 24px 26px; }
+
+        /* ── BOOKING STEPS ── */
+        .steps-bar { display: flex; margin-bottom: 28px; border-bottom: 2px solid var(--gray-100); }
+        .step-pill {
+            flex: 1; text-align: center; font-size: 11px; font-weight: 700;
+            color: var(--gray-400); padding-bottom: 12px; border-bottom: 2px solid transparent;
+            margin-bottom: -2px; transition: all var(--transition);
+        }
+        .step-pill .step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gray-100); font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+        .step-pill.active { color: var(--navy); border-bottom-color: var(--blue); }
+        .step-pill.active .step-num { background: var(--blue); color: white; }
+        .step-pill.done { color: var(--green); border-bottom-color: var(--green); }
+        .step-pill.done .step-num { background: var(--green); color: white; }
+
+        .bpane { display: none; }
+        .bpane.active { display: block; }
+
+        /* Calendar */
+        .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .cal-nav h3 { font-size: 15px; font-weight: 700; color: var(--navy); }
+        .cal-btn {
+            width: 34px; height: 34px; border-radius: var(--radius-sm);
+            background: var(--gray-100); border: none; font-size: 16px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; color: var(--gray-600);
+            transition: all var(--transition);
+        }
+        .cal-btn:hover { background: var(--blue-soft); color: var(--blue); }
+        .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; text-align: center; }
+        .cal-dname { font-size: 10px; font-weight: 700; color: var(--gray-400); padding: 6px 0; }
+        .cal-d {
+            padding: 9px 4px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer;
+            font-weight: 500; transition: all var(--transition);
+        }
+        .cal-d:hover:not(.dis):not(.emp) { background: var(--blue-soft); color: var(--blue); }
+        .cal-d.sel { background: var(--blue); color: white; font-weight: 700; }
+        .cal-d.today { color: var(--blue); font-weight: 800; }
+        .cal-d.dis { color: var(--gray-200); cursor: default; }
+        .cal-d.emp { cursor: default; }
+
+        .time-label { font-size: 12px; font-weight: 700; color: var(--gray-600); margin: 18px 0 10px; }
+        .slots { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+        .slot {
+            padding: 10px 6px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+            text-align: center; font-size: 12px; font-weight: 700; cursor: pointer;
+            color: var(--gray-600); transition: all var(--transition);
+        }
+        .slot:hover:not(.taken) { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+        .slot.sel { background: var(--blue); color: white; border-color: var(--blue); }
+        .slot.taken { background: var(--gray-100); color: var(--gray-200); cursor: not-allowed; text-decoration: line-through; }
+
+        /* Booking Doctor Picker */
+        .bdocs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; }
+        .bdoc {
+            border: 2px solid var(--gray-200); border-radius: var(--radius); padding: 14px 10px;
+            cursor: pointer; text-align: center; transition: all var(--transition);
+        }
+        .bdoc:hover { border-color: var(--blue-soft); background: var(--gray-50); }
+        .bdoc.selected { border-color: var(--blue); background: var(--blue-soft); }
+        .bdoc-icon { font-size: 30px; color: var(--blue); margin-bottom: 6px; }
+        .bdoc-name { font-size: 12px; font-weight: 700; color: var(--navy); }
+        .bdoc-spec { font-size: 11px; color: var(--blue); margin-top: 2px; }
+        .bdoc-price { font-size: 11px; font-weight: 700; color: var(--green); margin-top: 4px; }
+
+        /* Booking Forms */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .fg { margin-bottom: 14px; }
+        .fg.full { grid-column: span 2; }
+        .fg label { display: block; font-size: 11px; font-weight: 700; color: var(--gray-400); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+        .fg input, .fg textarea {
+            width: 100%; padding: 10px 14px; border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm); font-size: 13px; font-family: 'Inter', sans-serif;
+            outline: none; color: var(--gray-800); transition: border-color var(--transition);
+        }
+        .fg input:focus, .fg textarea:focus { border-color: var(--blue); }
+
+        /* Confirm Card */
+        .confirm-card { background: var(--off-white); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+        .confirm-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--gray-100); }
+        .confirm-row:last-child { border-bottom: none; font-weight: 800; color: var(--blue); font-size: 14px; }
+        .confirm-row span { color: var(--gray-400); }
+
+        /* Booking Nav */
+        .bnav { display: flex; gap: 10px; margin-top: 22px; }
+        .bnav .btn-back {
+            background: var(--gray-100); color: var(--gray-600); border: none; padding: 11px 20px;
+            border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 6px; transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .bnav .btn-back:hover { background: var(--gray-200); color: var(--navy); }
+        .bnav .btn-next {
+            flex: 1; background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: white; border: none; padding: 11px; border-radius: var(--radius-sm);
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: all var(--transition); font-family: 'Inter', sans-serif;
+        }
+        .bnav .btn-next:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26,111,220,0.35); }
+        .bnav .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+        .bnav .btn-confirm { background: linear-gradient(135deg, var(--green), #047857); }
+
+        /* Success */
+        .success-pane { text-align: center; padding: 40px 20px; }
+        .success-icon { font-size: 72px; color: var(--green); margin-bottom: 16px; line-height: 1; }
+        .success-pane h3 { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+        .success-pane p { color: var(--gray-400); font-size: 14px; }
+        .booking-id-badge {
+            display: inline-block; background: var(--blue-soft); color: var(--navy);
+            font-size: 18px; font-weight: 800; padding: 10px 28px; border-radius: var(--radius);
+            margin: 14px 0; letter-spacing: 3px; border: 2px dashed var(--gray-200);
+        }
+
+        /* ── EMERGENCY MODAL ── */
+        .emergency-overlay { display: none; position: fixed; inset: 0; background: rgba(7,24,37,0.7); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+        .em-box { background: white; border-radius: var(--radius-xl); width: 95%; max-width: 680px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); border-top: 5px solid var(--red); }
+        .em-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 26px 18px; border-bottom: 1px solid var(--gray-100); }
+        .em-head h2 { font-size: 17px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 9px; }
+        .em-head h2 i { color: var(--red); }
+        .em-tabs-bar { display: flex; gap: 8px; padding: 16px 26px 0; flex-wrap: wrap; }
+        .em-tab {
+            padding: 8px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700;
+            border: none; cursor: pointer; color: var(--gray-600); background: var(--gray-100);
+            transition: all var(--transition); font-family: 'Inter', sans-serif;
+        }
+        .em-tab.active { background: var(--red); color: white; }
+        .em-body { padding: 20px 26px; }
+        .em-actions { padding: 0 26px 26px; display: flex; gap: 12px; }
+
+        /* ── SERVICE INFO MODAL ── */
+        .info-overlay { display: none; position: fixed; inset: 0; background: rgba(7,24,37,0.65); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+        .info-box { background: white; border-radius: var(--radius-xl); width: 95%; max-width: 640px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+
+        /* ── ADMIN MODAL ── */
+        .admin-overlay { display: none; position: fixed; inset: 0; background: rgba(7,24,37,0.7); z-index: 1000; overflow-y: auto; padding: 20px; backdrop-filter: blur(4px); }
+        .admin-box { background: white; border-radius: var(--radius-xl); width: 95%; max-width: 960px; margin: auto; padding: 28px; box-shadow: var(--shadow-lg); }
+        .admin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--gray-100); }
+        .admin-head h2 { font-size: 18px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 9px; }
+        .admin-head h2 i { color: var(--red); }
+        .admin-tabs-bar { display: flex; gap: 4px; margin-bottom: 24px; background: var(--gray-100); padding: 5px; border-radius: var(--radius); flex-wrap: wrap; }
+        .at-btn {
+            background: none; border: none; padding: 9px 16px; font-size: 13px; font-weight: 700;
+            cursor: pointer; color: var(--gray-400); border-radius: var(--radius-sm);
+            transition: all var(--transition); display: flex; align-items: center; gap: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+        .at-btn.active { background: white; color: var(--navy); box-shadow: var(--shadow-sm); }
+
+        /* Dashboard */
+        .dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 14px; margin-bottom: 24px; }
+        .dash-card { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 18px; }
+        .dash-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+        .di-blue { background: var(--blue-soft); color: var(--blue); }
+        .di-green { background: var(--green-soft); color: var(--green); }
+        .di-amber { background: var(--amber-soft); color: var(--amber); }
+        .di-red { background: var(--red-soft); color: var(--red); }
+        .dash-card h4 { font-size: 26px; font-weight: 900; color: var(--navy); letter-spacing: -0.03em; margin-bottom: 2px; }
+        .dash-card p { font-size: 11px; color: var(--gray-400); font-weight: 500; }
+        .dash-trend { font-size: 11px; font-weight: 700; margin-top: 6px; }
+        .trend-up { color: var(--green); }
+        .trend-neutral { color: var(--gray-400); }
+
+        .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        .chart-card { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 18px; }
+        .chart-card h5 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        .chart-card canvas { max-height: 180px; }
+
+        /* Tables */
+        .appt-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .appt-table th { background: var(--gray-50); padding: 10px 12px; text-align: left; font-weight: 700; color: var(--gray-600); border-bottom: 1px solid var(--gray-100); }
+        .appt-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); color: var(--gray-800); }
+        .appt-table tr:last-child td { border-bottom: none; }
+        .sbadge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; letter-spacing: 0.03em; }
+        .sbadge.confirmed { background: var(--green-soft); color: var(--green); }
+        .sbadge.pending { background: var(--amber-soft); color: var(--amber); }
+        .sbadge.cancelled { background: var(--red-soft); color: var(--red); }
+
+        /* Admin forms */
+        .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .fg2 { margin-bottom: 12px; }
+        .fg2.full { grid-column: span 2; }
+        .fg2 label { display: block; font-size: 11px; font-weight: 700; color: var(--gray-400); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+        .fg2 input, .fg2 select, .fg2 textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 13px; font-family: 'Inter', sans-serif; outline: none; color: var(--gray-800); transition: border-color var(--transition); }
+        .fg2 input:focus, .fg2 select:focus { border-color: var(--blue); }
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 20px; }
+        .admin-table th, .admin-table td { padding: 10px 12px; border: 1px solid var(--gray-100); text-align: left; }
+        .admin-table th { background: var(--gray-50); font-weight: 700; color: var(--gray-600); }
+        .del-btn { background: var(--red); color: white; border: none; padding: 5px 11px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 700; cursor: pointer; transition: all var(--transition); font-family: 'Inter', sans-serif; }
+        .del-btn:hover { background: #c53030; }
+        .admin-pane { display: none; }
+        .admin-pane.active { display: block; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .charts-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .topbar { flex-direction: column; gap: 6px; text-align: center; padding: 10px 16px; }
+            .header { padding: 0 16px; }
+            .nav { display: none; }
+            .hero { padding: 48px 16px 56px; }
+            .hero-inner { flex-direction: column; gap: 32px; }
+            .hero h2 { font-size: 32px; }
+            .hero-card { flex: none; width: 100%; }
+            .stats-band { padding: 0 16px; }
+            .stats-inner { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 48px 16px; }
+            .form-row { grid-template-columns: 1fr; }
+            .fg.full { grid-column: span 1; }
+            .form-2col { grid-template-columns: 1fr; }
+            .fg2.full { grid-column: span 1; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer { padding: 40px 16px 24px; }
+            .slots { grid-template-columns: repeat(3,1fr); }
+            .admin-box { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<button class="float-emergency" onclick="openEmergency()"><i class="ti ti-ambulance"></i> Tez Yordam 24/7</button>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="topbar-item"><i class="ti ti-clock"></i> 08:00 – 20:00 | Tez yordam: 24/7</span>
+        <span class="topbar-item"><i class="ti ti-map-pin"></i> Toshkent shahri, Yunusobod tumani</span>
+    </div>
+    <div class="topbar-right">
+        <a href="tel:+998711234567"><i class="ti ti-phone"></i> +998 71 123 45 67</a>
+        <a href="mailto:info@medsanat.uz"><i class="ti ti-mail"></i> info@medsanat.uz</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo" onclick="scrollTo(0,0)">
+        <div class="logo-mark"><i class="ti ti-heart-rate-monitor"></i></div>
+        <div class="logo-text">
+            <h1>MedSanat Klinikasi</h1>
+            <span>Xususiy kasalxona — Toshkent</span>
+        </div>
+    </div>
+    <nav class="nav">
+        <a class="active" href="#hero-top">Bosh sahifa</a>
+        <a href="#xizmatlar">Xizmatlar</a>
+        <a href="#dorixona">Dorixona</a>
+        <a href="#shifokorlar">Shifokorlar</a>
+        <a href="#yangiliklar">Yangiliklar</a>
+        <a href="#boglanish">Bog'lanish</a>
+    </nav>
+    <div class="header-actions">
+        <button class="btn-ghost" onclick="openBooking()"><i class="ti ti-calendar-plus"></i> Qabulga yozilish</button>
+        <button class="btn-danger" onclick="openAdmin()"><i class="ti ti-settings"></i> Admin</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero-top">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="ti ti-certificate"></i> ISO 9001:2015 Sertifikatlangan</div>
+            <h2>Sog'ligingiz bizning <em>ustuvor</em> vazifamiz</h2>
+            <p class="hero-desc">Zamonaviy tibbiy uskunalar va 15+ yil tajribali mutaxassislar bilan har qanday kasallikka professional yondashuv. Sizga eng yaxshi tibbiy xizmat taqdim etamiz.</p>
+            <div class="hero-btns">
+                <button class="hero-btn-primary" onclick="openBooking()"><i class="ti ti-calendar-plus"></i> Qabulga yozilish</button>
+                <button class="hero-btn-outline" onclick="openEmergency()"><i class="ti ti-ambulance"></i> Birinchi Yordam Qo'llanmasi</button>
+            </div>
+        </div>
+        <div class="hero-card">
+            <div class="hero-card-title"><i class="ti ti-stethoscope"></i> Tezkor qabul</div>
+            <div class="field-group">
+                <label>Mutaxassislik</label>
+                <select id="qs-spec">
+                    <option>Tanlang...</option>
+                    <option>Terapevt</option><option>Kardiolog</option><option>Nevrolog</option>
+                    <option>Pediatr</option><option>Oftalmolog</option><option>Ortoped</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label>Sana</label>
+                <input type="date" id="qs-date">
+            </div>
+            <div class="field-group">
+                <label>Telefon raqam</label>
+                <input type="tel" id="qs-phone" placeholder="+998 90 000 00 00">
+            </div>
+            <button class="quick-submit" onclick="quickBook()"><i class="ti ti-send"></i> So'rov yuborish</button>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+    <div class="stats-inner">
+        <div class="stat-cell">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Yil tajriba</div>
+            <span class="stat-accent"></span>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num" id="stat-docs">0</div>
+            <div class="stat-label">Mutaxassis shifokor</div>
+            <span class="stat-accent"></span>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">120k+</div>
+            <div class="stat-label">Xizmat ko'rsatilgan bemor</div>
+            <span class="stat-accent"></span>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Mijozlar mamnuniyati</div>
+            <span class="stat-accent"></span>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="xizmatlar">
+    <div class="section-inner">
+        <div class="section-head">
+            <div class="section-head-left">
+                <div class="eyebrow">Yo'nalishlar</div>
+                <h2>Tibbiy xizmatlar</h2>
+            </div>
+            <a class="see-all" href="#">Barchasi <i class="ti ti-arrow-right"></i></a>
+        </div>
+        <div class="services-grid">
+            <div class="svc-card" onclick="showService('kardiologiya')">
+                <div class="svc-icon-wrap ic-blue"><i class="ti ti-heart"></i></div>
+                <h3>Kardiologiya</h3><p>Yurak va qon tomir kasalliklari</p>
+            </div>
+            <div class="svc-card" onclick="showService('nevrologiya')">
+                <div class="svc-icon-wrap ic-teal"><i class="ti ti-brain"></i></div>
+                <h3>Nevrologiya</h3><p>Asab tizimi kasalliklari</p>
+            </div>
+            <div class="svc-card" onclick="showService('pediatriya')">
+                <div class="svc-icon-wrap ic-purple"><i class="ti ti-baby-carriage"></i></div>
+                <h3>Pediatriya</h3><p>Bolalar salomatligi</p>
+            </div>
+            <div class="svc-card" onclick="showService('ortopediya')">
+                <div class="svc-icon-wrap ic-amber"><i class="ti ti-bone"></i></div>
+                <h3>Ortopediya</h3><p>Tayanch-harakat tizimi</p>
+            </div>
+            <div class="svc-card" onclick="showService('laboratoriya')">
+                <div class="svc-icon-wrap ic-blue"><i class="ti ti-microscope"></i></div>
+                <h3>Laboratoriya</h3><p>Tahlillar va diagnostika</p>
+            </div>
+            <div class="svc-card" onclick="showService('oftalmologiya')">
+                <div class="svc-icon-wrap ic-teal"><i class="ti ti-eye"></i></div>
+                <h3>Oftalmologiya</h3><p>Ko'z kasalliklari</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PHARMACY -->
+<section class="section section-alt" id="dorixona">
+    <div class="section-inner">
+        <div class="section-head">
+            <div class="section-head-left">
+                <div class="eyebrow">Klinika Dorixonasi</div>
+                <h2>Dori vositalari</h2>
+            </div>
+            <span style="font-size:13px;color:var(--gray-400);">Sifatli va hamyonbop</span>
+        </div>
+        <div class="pharm-search">
+            <input type="text" id="pharm-q" class="pharm-input" placeholder="Dori nomini yozing..." oninput="filterMeds()">
+        </div>
+        <div class="meds-grid" id="meds-container"></div>
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="section" id="shifokorlar">
+    <div class="section-inner">
+        <div class="section-head">
+            <div class="section-head-left">
+                <div class="eyebrow">Mutaxassislar</div>
+                <h2>Bizning shifokorlar</h2>
+            </div>
+        </div>
+        <div class="doc-search-row">
+            <input type="text" id="doc-q" class="doc-search-input" placeholder="Shifokor ismi yoki mutaxassisligi..." oninput="filterDocs()">
+        </div>
+        <div class="chips" id="spec-chips">
+            <span class="chip active" onclick="setSpec(this,'Barchasi')">Barchasi</span>
+            <span class="chip" onclick="setSpec(this,'Kardiolog')">Kardiolog</span>
+            <span class="chip" onclick="setSpec(this,'Nevrolog')">Nevrolog</span>
+            <span class="chip" onclick="setSpec(this,'Pediatr')">Pediatr</span>
+            <span class="chip" onclick="setSpec(this,'Oftalmolog')">Oftalmolog</span>
+            <span class="chip" onclick="setSpec(this,'Ortoped')">Ortoped</span>
+            <span class="chip" onclick="setSpec(this,'Terapevt')">Terapevt</span>
+        </div>
+        <div class="docs-grid" id="docs-container"></div>
+    </div>
+</section>
+
+<!-- NEWS -->
+<section class="section section-alt" id="yangiliklar">
+    <div class="section-inner">
+        <div class="section-head">
+            <div class="section-head-left">
+                <div class="eyebrow">So'nggi</div>
+                <h2>Yangiliklar</h2>
+            </div>
+        </div>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-thumb bg-teal"><i class="ti ti-virus"></i></div>
+                <div class="news-body">
+                    <span class="news-tag">Salomatlik</span>
+                    <h3>Mavsumiy grippdan himoyalanish</h3>
+                    <p>Imunitetni oshirishning 5 ta oltin qoidasi.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb bg-purple"><i class="ti ti-flask"></i></div>
+                <div class="news-body">
+                    <span class="news-tag">Texnologiya</span>
+                    <h3>Yangi Diagnostika Uskunasi</h3>
+                    <p>Klinikamizga Germaniyadan yangi MRT keltirildi.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb bg-amber"><i class="ti ti-heart-handshake"></i></div>
+                <div class="news-body">
+                    <span class="news-tag">Aksiya</span>
+                    <h3>Iyun oyida bepul profilaktik ko'rik</h3>
+                    <p>Barcha bemorlar uchun maxsus taklif.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT BAND -->
+<div class="contact-band" id="boglanish">
+    <div class="contact-inner">
+        <div class="contact-card">
+            <div class="contact-icon"><i class="ti ti-map-pin"></i></div>
+            <div class="contact-text">
+                <p>Manzil</p>
+                <strong>Yunusobod tumani, Toshkent</strong>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon"><i class="ti ti-phone"></i></div>
+            <div class="contact-text">
+                <p>Qo'ng'iroq markazi</p>
+                <strong>+998 71 123 45 67</strong>
+            </div>
+        </div>
+        <div class="contact-card" style="cursor:pointer;" onclick="openEmergency()">
+            <div class="contact-icon red"><i class="ti ti-ambulance"></i></div>
+            <div class="contact-text">
+                <p>Tez yordam (24/7)</p>
+                <strong style="color:#fc8181;">103 — Birinchi yordam</strong>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon"><i class="ti ti-clock"></i></div>
+            <div class="contact-text">
+                <p>Ish vaqti</p>
+                <strong>Du–Shan: 08:00–20:00</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h4>MedSanat Klinikasi</h4>
+            <p>Zamonaviy tibbiyot va professional yondashuv bilan sog'ligingizni asraymiz.</p>
+        </div>
+        <div class="footer-col">
+            <h5>Xizmatlar</h5>
+            <a>Kardiologiya</a><a>Nevrologiya</a><a>Pediatriya</a><a>Laboratoriya</a><a>Oftalmologiya</a>
+        </div>
+        <div class="footer-col">
+            <h5>Klinika</h5>
+            <a>Biz haqimizda</a><a>Shifokorlar</a><a>Litsenziyalar</a><a>Yangiliklar</a>
+        </div>
+        <div class="footer-col">
+            <h5>Yordam</h5>
+            <a>Savol-javoblar</a>
+            <a class="footer-teal" onclick="openEmergency()">Tez yordam yo'riqnomasi</a>
+            <a>Narxlar</a>
+        </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+        <span>© 2026 MedSanat Klinikasi. Barcha huquqlar himoyalangan.</span>
+        <span>ISO 9001:2015 • Toshkent, O'zbekiston</span>
+    </div>
+</footer>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="overlay" id="bookingOverlay">
+    <div class="modal-box" style="max-width:620px;">
+        <div class="modal-head">
+            <h2><i class="ti ti-calendar-plus"></i> Qabulga Yozilish</h2>
+            <button class="modal-close" onclick="closeBooking()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="steps-bar">
+                <div class="step-pill active" id="sp1"><div class="step-num">1</div>Shifokor</div>
+                <div class="step-pill" id="sp2"><div class="step-num">2</div>Sana & Vaqt</div>
+                <div class="step-pill" id="sp3"><div class="step-num">3</div>Ma'lumot</div>
+                <div class="step-pill" id="sp4"><div class="step-num">4</div>Tasdiqlash</div>
+            </div>
+
+            <!-- Pane 1: Doctor -->
+            <div class="bpane active" id="bp1">
+                <p style="font-size:13px;color:var(--gray-400);margin-bottom:14px;">Murojaat qilmoqchi bo'lgan shifokorni tanlang:</p>
+                <div class="bdocs" id="bdocs-list"></div>
+                <div class="bnav">
+                    <button class="btn-back" onclick="closeBooking()">Bekor qilish</button>
+                    <button class="btn-next" id="bn1" disabled onclick="goStep(2)">Keyingi <i class="ti ti-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Pane 2: Calendar -->
+            <div class="bpane" id="bp2">
+                <div class="cal-nav">
+                    <button class="cal-btn" onclick="shiftMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+                    <h3 id="cal-label"></h3>
+                    <button class="cal-btn" onclick="shiftMonth(1)"><i class="ti ti-chevron-right"></i></button>
+                </div>
+                <div class="cal-grid" id="cal-grid"></div>
+                <div class="time-label">Vaqtni tanlang:</div>
+                <div class="slots" id="slots-grid"></div>
+                <div class="bnav">
+                    <button class="btn-back" onclick="goStep(1)"><i class="ti ti-arrow-left"></i> Ortga</button>
+                    <button class="btn-next" id="bn2" disabled onclick="goStep(3)">Keyingi <i class="ti ti-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Pane 3: Patient Info -->
+            <div class="bpane" id="bp3">
+                <div class="form-row">
+                    <div class="fg"><label>Ism</label><input type="text" id="b-fn" placeholder="Kamoliddin" oninput="validateForm()"></div>
+                    <div class="fg"><label>Familiya</label><input type="text" id="b-ln" placeholder="Toshmatov" oninput="validateForm()"></div>
+                    <div class="fg"><label>Telefon</label><input type="tel" id="b-ph" placeholder="+998 90 123 45 67" oninput="validateForm()"></div>
+                    <div class="fg"><label>Tug'ilgan sana</label><input type="date" id="b-dob" oninput="validateForm()"></div>
+                    <div class="fg full"><label>Shikoyat / Izoh</label><textarea id="b-note" rows="3" placeholder="Qanday muammoingiz bor?"></textarea></div>
+                </div>
+                <div class="bnav">
+                    <button class="btn-back" onclick="goStep(2)"><i class="ti ti-arrow-left"></i> Ortga</button>
+                    <button class="btn-next" id="bn3" disabled onclick="goStep(4)">Keyingi <i class="ti ti-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Pane 4: Confirm -->
+            <div class="bpane" id="bp4">
+                <div class="confirm-card" id="confirm-card"></div>
+                <div class="bnav">
+                    <button class="btn-back" onclick="goStep(3)"><i class="ti ti-arrow-left"></i> Ortga</button>
+                    <button class="btn-next btn-confirm" onclick="confirmBooking()"><i class="ti ti-check"></i> Tasdiqlash</button>
+                </div>
+            </div>
+
+            <!-- Pane 5: Success -->
+            <div class="bpane" id="bp5">
+                <div class="success-pane">
+                    <div class="success-icon"><i class="ti ti-circle-check-filled"></i></div>
+                    <h3>Qabul muvaffaqiyatli band qilindi!</h3>
+                    <p>Quyidagi raqam orqali qabulingizni kuzatishingiz mumkin.</p>
+                    <div class="booking-id-badge" id="result-id">MED-000000</div>
+                    <p>Operatorlarimiz tez orada siz bilan bog'lanishadi.</p>
+                </div>
+                <button class="btn-main" style="width:100%;justify-content:center;margin-top:16px;" onclick="closeBooking()"><i class="ti ti-x"></i> Yopish</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== EMERGENCY MODAL ===== -->
+<div class="emergency-overlay" id="emOverlay">
+    <div class="em-box">
+        <div class="em-head">
+            <h2><i class="ti ti-heart-broken"></i> Birinchi Yordam Qo'llanmasi</h2>
+            <button class="modal-close" onclick="closeEmergency()">&times;</button>
+        </div>
+        <div class="em-tabs-bar">
+            <button class="em-tab active" onclick="switchEmTab(this,'yurak')">Yurak xuruji</button>
+            <button class="em-tab" onclick="switchEmTab(this,'ushdan')">Hushdan ketish</button>
+            <button class="em-tab" onclick="switchEmTab(this,'jarohat')">Jarohat</button>
+            <button class="em-tab" onclick="switchEmTab(this,'zahar')">Zaharlanish</button>
+        </div>
+        <div class="em-body" id="em-body"></div>
+        <div class="em-actions">
+            <a href="tel:103" class="btn-danger" style="text-decoration:none;flex:1;justify-content:center;display:flex;align-items:center;gap:7px;padding:13px;border-radius:var(--radius-sm);font-size:14px;font-weight:800;"><i class="ti ti-ambulance"></i> 103 — Tez Yordam</a>
+            <button class="btn-ghost" style="flex:0 0 auto;" onclick="closeEmergency()">Yopish</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SERVICE INFO MODAL ===== -->
+<div class="info-overlay" id="infoOverlay">
+    <div class="info-box">
+        <div class="modal-head">
+            <h2 id="info-title"><i class="ti ti-info-circle"></i> Yo'nalish</h2>
+            <button class="modal-close" onclick="closeInfo()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="info-body"></div>
+            <button class="btn-main" style="width:100%;margin-top:20px;justify-content:center;" onclick="closeInfo();openBooking()"><i class="ti ti-calendar-plus"></i> Ushbu yo'nalish bo'yicha qabulga yozilish</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADMIN MODAL ===== -->
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-box">
+        <div class="admin-head">
+            <h2><i class="ti ti-settings"></i> Klinika Boshqaruv Paneli</h2>
+            <button class="btn-ghost" onclick="closeAdmin()"><i class="ti ti-x"></i> Yopish</button>
+        </div>
+        <div class="admin-tabs-bar">
+            <button class="at-btn active" onclick="switchAdmin(this,'pane-dash')"><i class="ti ti-dashboard"></i> Dashboard</button>
+            <button class="at-btn" onclick="switchAdmin(this,'pane-appts')"><i class="ti ti-calendar-event"></i> Qabullar</button>
+            <button class="at-btn" onclick="switchAdmin(this,'pane-docs')"><i class="ti ti-stethoscope"></i> Shifokorlar</button>
+            <button class="at-btn" onclick="switchAdmin(this,'pane-pharm')"><i class="ti ti-pill"></i> Dorixona</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="pane-dash" class="admin-pane active">
+            <div class="dash-cards" id="dash-cards"></div>
+            <div class="charts-row">
+                <div class="chart-card"><h5><i class="ti ti-chart-bar"></i> Haftalik qabullar</h5><canvas id="ch-weekly"></canvas></div>
+                <div class="chart-card"><h5><i class="ti ti-chart-pie"></i> Mutaxassisliklar</h5><canvas id="ch-spec"></canvas></div>
+            </div>
+            <h4 style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;">Bugungi qabullar</h4>
+            <div id="dash-today"></div>
+        </div>
+
+        <!-- Appointments -->
+        <div id="pane-appts" class="admin-pane">
+            <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+                <input type="text" id="appt-q" placeholder="Bemor yoki shifokor..." style="flex:1;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:13px;font-family:Inter,sans-serif;outline:none;min-width:180px;" oninput="renderAppts()">
+                <select id="appt-sf" style="padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:13px;font-family:Inter,sans-serif;outline:none;" onchange="renderAppts()">
+                    <option value="">Barcha statuslar</option>
+                    <option value="confirmed">Tasdiqlangan</option>
+                    <option value="pending">Kutilmoqda</option>
+                    <option value="cancelled">Bekor qilingan</option>
+                </select>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="appt-table">
+                    <thead><tr><th>ID</th><th>Bemor</th><th>Shifokor</th><th>Sana</th><th>Vaqt</th><th>Status</th><th>Amal</th></tr></thead>
+                    <tbody id="appt-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Doctors Admin -->
+        <div id="pane-docs" class="admin-pane">
+            <form onsubmit="addDoc(event)">
+                <div class="form-2col">
+                    <div class="fg2"><label>Shifokor F.I.O</label><input id="da-name" required placeholder="Dr. Kamola Yusupova"></div>
+                    <div class="fg2"><label>Mutaxassisligi</label>
+                        <select id="da-spec" required>
+                            <option value="">Tanlang</option>
+                            <option>Kardiolog</option><option>Nevrolog</option><option>Pediatr</option>
+                            <option>Oftalmolog</option><option>Ortoped</option><option>Terapevt</option><option>Laborant</option>
+                        </select>
+                    </div>
+                    <div class="fg2"><label>Tajriba (yil)</label><input id="da-exp" type="number" required placeholder="12"></div>
+                    <div class="fg2"><label>Reyting (0–5)</label><input id="da-rating" type="number" step="0.1" min="0" max="5" required placeholder="4.9"></div>
+                    <div class="fg2"><label>Qabul narxi (so'm)</label><input id="da-price" type="number" required placeholder="80000"></div>
+                    <div class="fg2"><label>Status</label>
+                        <select id="da-status">
+                            <option value="available">Mavjud</option>
+                            <option value="busy">Band</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-main" style="width:100%;justify-content:center;margin-top:8px;"><i class="ti ti-user-plus"></i> Yangi shifokor qo'shish</button>
+            </form>
+            <table class="admin-table">
+                <thead><tr><th>Ismi</th><th>Sohasi</th><th>Tajriba</th><th>Reyting</th><th>Narxi</th><th>Amal</th></tr></thead>
+                <tbody id="admin-docs-list"></tbody>
+            </table>
+        </div>
+
+        <!-- Pharmacy Admin -->
+        <div id="pane-pharm" class="admin-pane">
+            <form onsubmit="addMed(event)">
+                <div class="form-2col">
+                    <div class="fg2"><label>Dori nomi</label><input id="ma-name" required placeholder="Kardiamagnil"></div>
+                    <div class="fg2"><label>Kategoriya</label><input id="ma-type" required placeholder="Yurak dori"></div>
+                    <div class="fg2"><label>Narxi (so'm)</label><input id="ma-price" type="number" required placeholder="25000"></div>
+                    <div class="fg2 full"><label>Izoh</label><input id="ma-desc" required placeholder="Qisqa tavsif..."></div>
+                </div>
+                <button type="submit" class="btn-main" style="width:100%;justify-content:center;margin-top:8px;background:var(--green);box-shadow:0 4px 14px rgba(5,150,105,0.3);"><i class="ti ti-plus"></i> Yangi dori qo'shish</button>
+            </form>
+            <table class="admin-table">
+                <thead><tr><th>Nomi</th><th>Turi</th><th>Narxi</th><th>Amal</th></tr></thead>
+                <tbody id="admin-meds-list"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+/* =========== DATA =========== */
+const EM_DATA = {
+    yurak: `<p style="margin-bottom:10px;"><strong style="color:var(--navy);">Holat:</strong> To'satdan ko'krak qafasida qisuvchi og'riq, chap qo'lga tarqalishi mumkin.</p>
+        <h4 style="margin:12px 0 8px;color:var(--red);">⚡ Tezkor Harakatlar:</h4>
+        <ol style="padding-left:22px;line-height:2.2;color:var(--gray-800);">
+            <li>Bemorga yarim o'tirgan holatni bering, hech harakat qildirmang.</li>
+            <li>Kiyim tugmalarini bo'shatib, toza havo kiriting.</li>
+            <li>Nitrogliserin bor bo'lsa, til ostiga bering.</li>
+            <li><strong>Zudlik bilan 103 ga qo'ng'iroq qiling!</strong></li>
+        </ol>`,
+    ushdan: `<p style="margin-bottom:10px;"><strong style="color:var(--navy);">Holat:</strong> Bemor hushini yo'qotgan.</p>
+        <h4 style="margin:12px 0 8px;color:var(--red);">⚡ Tezkor Harakatlar:</h4>
+        <ol style="padding-left:22px;line-height:2.2;color:var(--gray-800);">
+            <li>Bemorni tekis joyga yotqizib, oyoqlarini biroz ko'taring.</li>
+            <li>Nafas yo'llari ochiqligini tekshiring.</li>
+            <li>Ammiak hidlatib ko'ring (agar mavjud bo'lsa).</li>
+            <li>Nafas olmasa, sun'iy nafas bering va 103 ga qo'ng'iroq qiling.</li>
+        </ol>`,
+    jarohat: `<p style="margin-bottom:10px;"><strong style="color:var(--navy);">Holat:</strong> Qon ketayotgan yoki chuqur jarohat.</p>
+        <h4 style="margin:12px 0 8px;color:var(--red);">⚡ Tezkor Harakatlar:</h4>
+        <ol style="padding-left:22px;line-height:2.2;color:var(--gray-800);">
+            <li>Toza mato yoki bint bilan jarohatni bosib turing.</li>
+            <li>Qo'l yoki oyoqda bo'lsa, yuqorisiga jiket bog'lang.</li>
+            <li>Bemorni tinch saqlang, harakat qildirmang.</li>
+            <li>103 ga qo'ng'iroq qiling.</li>
+        </ol>`,
+    zahar: `<p style="margin-bottom:10px;"><strong style="color:var(--navy);">Holat:</strong> Kimyoviy yoki oziq-ovqat zaharlanishi.</p>
+        <h4 style="margin:12px 0 8px;color:var(--red);">⚡ Tezkor Harakatlar:</h4>
+        <ol style="padding-left:22px;line-height:2.2;color:var(--gray-800);">
+            <li>Nima iste'mol qilganligini aniqlang.</li>
+            <li>Ko'p suv ichiring va qustiring (kislota emas bo'lsa).</li>
+            <li>Hushsiz bo'lsa, yon tomoniga yotqizing.</li>
+            <li>103 ga qo'ng'iroq qiling.</li>
+        </ol>`
+};
+
+const SVC_DATA = {
+    kardiologiya: { t: 'Kardiologiya', b: '<p>Yurak va qon tomir kasalliklarini davolash. EKG, EXO-KG va boshqa diagnostika xizmatlari mavjud.</p><ul style="margin-top:10px;padding-left:20px;line-height:2;"><li>EKG — 30,000 so\'m</li><li>EXO-KG — 120,000 so\'m</li><li>Shifokor qabuli — 120,000 so\'mdan</li></ul>' },
+    nevrologiya: { t: 'Nevrologiya', b: '<p>Asab tizimi kasalliklari — migren, osteoxondroz, insult va boshqalar. Qabul narxi: 100,000 so\'mdan.</p>' },
+    pediatriya: { t: 'Pediatriya', b: '<p>0–18 yoshdagi bolalar salomatligi. Profilaktik ko\'rik, emlash, surunkali kasalliklarni davolash.</p>' },
+    ortopediya: { t: 'Ortopediya', b: '<p>Suyak va bo\'g\'im kasalliklari, jarohatlari. MRT, rentgen diagnostika, operatsiya xizmatlari.</p>' },
+    laboratoriya: { t: 'Laboratoriya', b: '<p>150+ turdagi qon, siydik va boshqa tahlillar. Natijalar 2–24 soat ichida elektron pochta orqali yuboriladi.</p>' },
+    oftalmologiya: { t: 'Oftalmologiya', b: '<p>Ko\'z kasalliklari, ko\'rish tuzatish operatsiyalari, ko\'z tubi tekshiruvi. Zamonaviy optika xizmatlar.</p>' }
+};
+
+let doctors = [
+    { id:1, name:"Dr. Alisher Umarov",   specialty:"Kardiolog",  exp:15, rating:4.9, price:120000, status:"available" },
+    { id:2, name:"Dr. Malika Sabirova",  specialty:"Nevrolog",   exp:10, rating:4.8, price:100000, status:"available" },
+    { id:3, name:"Dr. Jahongir Xoliqov", specialty:"Pediatr",    exp:8,  rating:4.7, price:80000,  status:"busy" },
+    { id:4, name:"Dr. Nodira Rashidova", specialty:"Oftalmolog", exp:12, rating:4.9, price:90000,  status:"available" },
+    { id:5, name:"Dr. Sardor Mirzayev",  specialty:"Terapevt",   exp:6,  rating:4.6, price:70000,  status:"available" },
+    { id:6, name:"Dr. Gulnora Yusupova", specialty:"Ortoped",    exp:9,  rating:4.8, price:95000,  status:"busy" },
+];
+
+let medicines = [
+    { id:1, name:"Paratsetamol",          type:"Og'riq qoldiruvchi", price:6000,  desc:"Isitma va og'riqlarni qoldirish uchun." },
+    { id:2, name:"Kardiamagnil",           type:"Yurak dori",         price:38000, desc:"Yurak qon tomir tizimini himoya qilish uchun." },
+    { id:3, name:"C-vitamini (Sana-Vitol)",type:"Vitamin",            price:15000, desc:"Immun tizimini va tana quvvatini oshirish uchun." },
+    { id:4, name:"Ibuprofen 400mg",        type:"Og'riq qoldiruvchi", price:9000,  desc:"Yallig'lanishga qarshi va og'riq qoldiruvchi vosita." },
+    { id:5, name:"Omeprazol 20mg",         type:"Oshqozon",           price:22000, desc:"Oshqozon kislotasini kamaytirish uchun." },
+];
+
+let appointments = [
+    { id:"MED-100001", patient:"Aziz Karimov",     doctor:"Dr. Alisher Umarov",   date:"2026-06-15", time:"09:00", status:"confirmed" },
+    { id:"MED-100002", patient:"Barno Tosheva",    doctor:"Dr. Malika Sabirova",  date:"2026-06-15", time:"10:30", status:"pending" },
+    { id:"MED-100003", patient:"Jamshid Rakhimov", doctor:"Dr. Nodira Rashidova", date:"2026-06-16", time:"14:00", status:"confirmed" },
+    { id:"MED-100004", patient:"Dilnoza Yusupova", doctor:"Dr. Sardor Mirzayev",  date:"2026-06-14", time:"11:00", status:"cancelled" },
+];
+
+/* =========== DOCTORS =========== */
+let specFilter = 'Barchasi';
+function setSpec(el, spec) {
+    specFilter = spec;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    filterDocs();
+}
+function filterDocs() {
+    const q = document.getElementById('doc-q').value.toLowerCase();
+    const container = document.getElementById('docs-container');
+    const list = doctors.filter(d => {
+        const ms = specFilter === 'Barchasi' || d.specialty === specFilter;
+        const mq = d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q);
+        return ms && mq;
+    });
+    if (!list.length) {
+        container.innerHTML = '<div class="no-results"><i class="ti ti-search-off"></i>Shifokor topilmadi.</div>';
+        return;
+    }
+    container.innerHTML = list.map(d => `
+        <div class="doc-card">
+            <div class="doc-photo-area">
+                <i class="ti ti-user-doctor"></i>
+                <span class="doc-avail ${d.status==='available'?'avail-yes':'avail-no'}">${d.status==='available'?'Bo\'sh':'Band'}</span>
+            </div>
+            <div class="doc-body">
+                <h3>${d.name}</h3>
+                <div class="doc-spec">${d.specialty}</div>
+                <div class="doc-meta-row">
+                    <span class="doc-exp"><i class="ti ti-clock"></i> ${d.exp} yil tajriba</span>
+                    <span class="doc-rating"><i class="ti ti-star-filled"></i> ${d.rating}</span>
+                </div>
+                <div class="doc-price">${d.price.toLocaleString()} so'm / qabul</div>
+                <button class="doc-book" onclick="openBookingDoc(${d.id})" ${d.status==='busy'?'disabled':''}>
+                    <i class="ti ti-calendar-plus"></i> ${d.status==='available'?'Qabulga yozilish':'Band'}
+                </button>
+            </div>
+        </div>`).join('');
+}
+function renderDocsAdmin() {
+    document.getElementById('admin-docs-list').innerHTML = doctors.map(d => `
+        <tr>
+            <td><strong>${d.name}</strong></td>
+            <td>${d.specialty}</td>
+            <td>${d.exp} yil</td>
+            <td><i class="ti ti-star-filled" style="color:#d97706;"></i> ${d.rating}</td>
+            <td>${d.price.toLocaleString()} so'm</td>
+            <td><button class="del-btn" onclick="delDoc(${d.id})">O'chirish</button></td>
+        </tr>`).join('');
+    document.getElementById('stat-docs').textContent = doctors.length;
+}
+function addDoc(e) {
+    e.preventDefault();
+    doctors.push({ id: Date.now(), name: document.getElementById('da-name').value, specialty: document.getElementById('da-spec').value, exp: +document.getElementById('da-exp').value, rating: +document.getElementById('da-rating').value, price: +document.getElementById('da-price').value, status: document.getElementById('da-status').value });
+    filterDocs(); renderDocsAdmin(); renderBDocs(); e.target.reset(); toast('Shifokor qo\'shildi!','success');
+}
+function delDoc(id) { doctors = doctors.filter(d => d.id !== id); filterDocs(); renderDocsAdmin(); renderBDocs(); toast('Shifokor o\'chirildi.','error'); }
+
+/* =========== PHARMACY =========== */
+function renderMeds() {
+    document.getElementById('meds-container').innerHTML = medicines.map(m => `
+        <div class="med-card" data-search="${m.name.toLowerCase()} ${m.type.toLowerCase()}">
+            <div>
+                <span class="med-cat">${m.type}</span>
+                <div class="med-name">${m.name}</div>
+                <div class="med-desc">${m.desc}</div>
+            </div>
+            <div class="med-foot">
+                <span class="med-price">${m.price.toLocaleString()} so'm</span>
+                <button class="med-buy" onclick="toast('${m.name} savatga qo\\'shildi!','success')">Sotib olish</button>
+            </div>
+        </div>`).join('');
+    document.getElementById('admin-meds-list').innerHTML = medicines.map(m => `
+        <tr><td>${m.name}</td><td>${m.type}</td><td>${m.price.toLocaleString()} so'm</td><td><button class="del-btn" onclick="delMed(${m.id})">O'chirish</button></td></tr>`).join('');
+}
+function filterMeds() {
+    const q = document.getElementById('pharm-q').value.toLowerCase();
+    document.querySelectorAll('.med-card').forEach(c => c.style.display = c.dataset.search.includes(q) ? '' : 'none');
+}
+function addMed(e) {
+    e.preventDefault();
+    medicines.push({ id: Date.now(), name: document.getElementById('ma-name').value, type: document.getElementById('ma-type').value, price: +document.getElementById('ma-price').value, desc: document.getElementById('ma-desc').value });
+    renderMeds(); e.target.reset(); toast('Dori qo\'shildi!','success');
+}
+function delMed(id) { medicines = medicines.filter(m => m.id !== id); renderMeds(); toast('Dori o\'chirildi.','error'); }
+
+/* =========== BOOKING =========== */
+const MONTHS = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const DNAMES = ['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+const TIMES_ALL = ['08:00','09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+const TAKEN = ['09:00','11:00','14:00'];
+
+let bs = { step:1, doc:null, date:null, time:null, yr:0, mo:0 };
+
+function openBooking(docId=null) {
+    const now = new Date();
+    bs = { step:1, doc:null, date:null, time:null, yr:now.getFullYear(), mo:now.getMonth() };
+    ['bp1','bp2','bp3','bp4','bp5'].forEach(id => document.getElementById(id).classList.remove('active'));
+    ['sp1','sp2','sp3','sp4'].forEach(id => { document.getElementById(id).classList.remove('active','done'); });
+    document.getElementById('bp1').classList.add('active');
+    document.getElementById('sp1').classList.add('active');
+    document.getElementById('bookingOverlay').style.display = 'flex';
+    renderBDocs();
+    if (docId) setTimeout(() => selectBDoc(docId), 80);
+}
+function openBookingDoc(id) { openBooking(id); }
+function closeBooking() { document.getElementById('bookingOverlay').style.display = 'none'; }
+
+function renderBDocs() {
+    document.getElementById('bdocs-list').innerHTML = doctors.filter(d=>d.status==='available').map(d=>`
+        <div class="bdoc" id="bd-${d.id}" onclick="selectBDoc(${d.id})">
+            <div class="bdoc-icon"><i class="ti ti-user-doctor"></i></div>
+            <div class="bdoc-name">${d.name}</div>
+            <div class="bdoc-spec">${d.specialty}</div>
+            <div class="bdoc-price">${d.price.toLocaleString()} so'm</div>
+        </div>`).join('');
+}
+function selectBDoc(id) {
+    bs.doc = doctors.find(d=>d.id===id);
+    document.querySelectorAll('.bdoc').forEach(el=>el.classList.remove('selected'));
+    const el = document.getElementById('bd-'+id); if(el) el.classList.add('selected');
+    document.getElementById('bn1').disabled = false;
+}
+function goStep(n) {
+    if (n===3 && (!bs.date||!bs.time)) { toast('Sana va vaqtni tanlang!','error'); return; }
+    if (n===4) buildConfirm();
+    ['bp1','bp2','bp3','bp4','bp5'].forEach(id=>document.getElementById(id).classList.remove('active'));
+    document.getElementById('bp'+n).classList.add('active');
+    ['sp1','sp2','sp3','sp4'].forEach((id,i)=>{
+        const el = document.getElementById(id);
+        el.classList.remove('active','done');
+        if (i+1 < n) el.classList.add('done');
+        if (i+1 === n) el.classList.add('active');
+    });
+    bs.step = n;
+    if (n===2) renderCal();
+}
+function shiftMonth(d) { bs.mo+=d; if(bs.mo>11){bs.mo=0;bs.yr++;} if(bs.mo<0){bs.mo=11;bs.yr--;} renderCal(); }
+function renderCal() {
+    document.getElementById('cal-label').textContent = MONTHS[bs.mo]+' '+bs.yr;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const first = new Date(bs.yr, bs.mo, 1).getDay();
+    const offset = (first+6)%7;
+    const days = new Date(bs.yr, bs.mo+1, 0).getDate();
+    let html = DNAMES.map(d=>`<div class="cal-dname">${d}</div>`).join('');
+    for (let i=0;i<offset;i++) html+=`<div class="cal-d emp"></div>`;
+    for (let d=1;d<=days;d++) {
+        const dt = new Date(bs.yr,bs.mo,d);
+        const past = dt<today, sun = dt.getDay()===0;
+        const str = `${bs.yr}-${String(bs.mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const cls = [past||sun?'dis':'', dt.toDateString()===today.toDateString()?'today':'', bs.date===str?'sel':''].filter(Boolean).join(' ');
+        html+=`<div class="cal-d ${cls}" ${!past&&!sun?`onclick="pickDate('${str}')"`:''}>${d}</div>`;
+    }
+    document.getElementById('cal-grid').innerHTML = html;
+    renderSlots();
+}
+function pickDate(str) { bs.date=str; bs.time=null; renderCal(); document.getElementById('bn2').disabled=true; }
+function renderSlots() {
+    const grid = document.getElementById('slots-grid');
+    if (!bs.date) { grid.innerHTML='<p style="font-size:12px;color:var(--gray-400);grid-column:span 4;">Avval sanani tanlang.</p>'; return; }
+    grid.innerHTML = TIMES_ALL.map(t=>{
+        const taken=TAKEN.includes(t), sel=bs.time===t;
+        return `<div class="slot ${taken?'taken':''} ${sel?'sel':''}" ${!taken?`onclick="pickTime('${t}')"`:''}>${t}</div>`;
+    }).join('');
+}
+function pickTime(t) { bs.time=t; renderSlots(); document.getElementById('bn2').disabled=false; }
+function validateForm() {
+    const ok = document.getElementById('b-fn').value.trim() && document.getElementById('b-ln').value.trim() && document.getElementById('b-ph').value.trim();
+    document.getElementById('bn3').disabled = !ok;
+}
+function buildConfirm() {
+    const d = bs.doc;
+    document.getElementById('confirm-card').innerHTML = `
+        <div class="confirm-row"><span>Shifokor</span><strong>${d.name}</strong></div>
+        <div class="confirm-row"><span>Mutaxassislik</span><strong>${d.specialty}</strong></div>
+        <div class="confirm-row"><span>Sana</span><strong>${bs.date}</strong></div>
+        <div class="confirm-row"><span>Vaqt</span><strong>${bs.time}</strong></div>
+        <div class="confirm-row"><span>Bemor</span><strong>${document.getElementById('b-fn').value} ${document.getElementById('b-ln').value}</strong></div>
+        <div class="confirm-row"><span>Telefon</span><strong>${document.getElementById('b-ph').value}</strong></div>
+        <div class="confirm-row"><span>To'lov</span><strong>${d.price.toLocaleString()} so'm</strong></div>`;
+}
+function confirmBooking() {
+    const d = bs.doc;
+    const newId = 'MED-'+(100000+Math.floor(Math.random()*900000));
+    appointments.push({ id:newId, patient:document.getElementById('b-fn').value+' '+document.getElementById('b-ln').value, doctor:d.name, date:bs.date, time:bs.time, status:'pending' });
+    document.getElementById('result-id').textContent = newId;
+    ['bp1','bp2','bp3','bp4'].forEach(id=>document.getElementById(id).classList.remove('active'));
+    document.getElementById('bp5').classList.add('active');
+    renderAppts(); updateDash();
+}
+
+/* =========== EMERGENCY =========== */
+function openEmergency() { document.getElementById('emOverlay').style.display='flex'; }
+function closeEmergency() { document.getElementById('emOverlay').style.display='none'; }
+function switchEmTab(el, key) {
+    document.querySelectorAll('.em-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active');
+    document.getElementById('em-body').innerHTML = EM_DATA[key];
+}
+
+/* =========== SERVICE INFO =========== */
+function showService(key) {
+    const d = SVC_DATA[key];
+    document.getElementById('info-title').innerHTML = `<i class="ti ti-info-circle"></i> ${d.t}`;
+    document.getElementById('info-body').innerHTML = d.b;
+    document.getElementById('infoOverlay').style.display='flex';
+}
+function closeInfo() { document.getElementById('infoOverlay').style.display='none'; }
+
+/* =========== ADMIN =========== */
+let wChart=null, sChart=null;
+function openAdmin() { document.getElementById('adminOverlay').style.display='flex'; updateDash(); renderDocsAdmin(); renderMeds(); renderAppts(); }
+function closeAdmin() { document.getElementById('adminOverlay').style.display='none'; }
+function switchAdmin(btn, pane) {
+    document.querySelectorAll('.at-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+    document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active')); document.getElementById(pane).classList.add('active');
+    if (pane==='pane-dash') updateDash();
+}
+function updateDash() {
+    const today = new Date().toISOString().split('T')[0];
+    const todayA = appointments.filter(a=>a.date===today);
+    const conf = appointments.filter(a=>a.status==='confirmed').length;
+    const pend = appointments.filter(a=>a.status==='pending').length;
+    document.getElementById('dash-cards').innerHTML = `
+        <div class="dash-card"><div class="dash-icon di-blue"><i class="ti ti-stethoscope"></i></div><h4>${doctors.length}</h4><p>Jami shifokorlar</p><div class="dash-trend trend-up"><i class="ti ti-arrow-up"></i> Faol</div></div>
+        <div class="dash-card"><div class="dash-icon di-green"><i class="ti ti-calendar-check"></i></div><h4>${conf}</h4><p>Tasdiqlangan qabullar</p><div class="dash-trend trend-up"><i class="ti ti-arrow-up"></i> +${conf}</div></div>
+        <div class="dash-card"><div class="dash-icon di-amber"><i class="ti ti-clock"></i></div><h4>${pend}</h4><p>Kutilayotgan qabullar</p><div class="dash-trend trend-neutral"><i class="ti ti-clock"></i> Tasdiqlanmagan</div></div>
+        <div class="dash-card"><div class="dash-icon di-red"><i class="ti ti-pill"></i></div><h4>${medicines.length}</h4><p>Dorixona mahsulotlari</p><div class="dash-trend trend-up"><i class="ti ti-arrow-up"></i> Mavjud</div></div>`;
+    document.getElementById('dash-today').innerHTML = todayA.length===0
+        ? '<p style="color:var(--gray-400);font-size:13px;padding:12px;">Bugun qabul yo\'q.</p>'
+        : `<table class="appt-table"><thead><tr><th>Bemor</th><th>Shifokor</th><th>Vaqt</th><th>Status</th></tr></thead><tbody>${todayA.map(a=>`<tr><td>${a.patient}</td><td>${a.doctor}</td><td>${a.time}</td><td><span class="sbadge ${a.status}">${slabel(a.status)}</span></td></tr>`).join('')}</tbody></table>`;
+    const days = ['Dush','Sesh','Chor','Pay','Juma','Shan'];
+    if(wChart) wChart.destroy();
+    wChart = new Chart(document.getElementById('ch-weekly'), { type:'bar', data:{ labels:days, datasets:[{ label:'Qabullar', data:[12,19,8,15,22,17], backgroundColor:'#1a6fdc', borderRadius:6 }]}, options:{ plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grid:{color:'#EEF2F7'}}}} });
+    const sc = {}; doctors.forEach(d=>{ sc[d.specialty]=(sc[d.specialty]||0)+1; });
+    if(sChart) sChart.destroy();
+    sChart = new Chart(document.getElementById('ch-spec'), { type:'doughnut', data:{ labels:Object.keys(sc), datasets:[{data:Object.values(sc), backgroundColor:['#1a6fdc','#059669','#d97706','#6c4fea','#e53e3e','#0891b2']}]}, options:{plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}} });
+}
+function slabel(s) { return {confirmed:'Tasdiqlangan',pending:'Kutilmoqda',cancelled:'Bekor'}[s]||s; }
+function renderAppts() {
+    const q = (document.getElementById('appt-q')?.value||'').toLowerCase();
+    const sf = document.getElementById('appt-sf')?.value||'';
+    const list = appointments.filter(a=>(a.patient.toLowerCase().includes(q)||a.doctor.toLowerCase().includes(q))&&(!sf||a.status===sf));
+    document.getElementById('appt-tbody').innerHTML = list.map(a=>`
+        <tr>
+            <td style="font-weight:700;color:var(--blue);">${a.id}</td>
+            <td>${a.patient}</td><td>${a.doctor}</td><td>${a.date}</td><td>${a.time}</td>
+            <td><span class="sbadge ${a.status}">${slabel(a.status)}</span></td>
+            <td><select onchange="changeStatus('${a.id}',this.value)" style="font-size:11px;padding:3px 8px;border-radius:5px;border:1px solid var(--gray-200);font-family:Inter,sans-serif;">
+                <option value="confirmed" ${a.status==='confirmed'?'selected':''}>Tasdiqlash</option>
+                <option value="pending" ${a.status==='pending'?'selected':''}>Kutmoqda</option>
+                <option value="cancelled" ${a.status==='cancelled'?'selected':''}>Bekor</option>
+            </select></td>
+        </tr>`).join('');
+}
+function changeStatus(id, status) { const a=appointments.find(a=>a.id===id); if(a) a.status=status; renderAppts(); updateDash(); toast('Status yangilandi.','success'); }
+
+/* =========== QUICK BOOK =========== */
+function quickBook() {
+    const spec = document.getElementById('qs-spec').value;
+    const phone = document.getElementById('qs-phone').value;
+    if (spec==='Tanlang...'||!phone) { toast('Mutaxassislik va telefon raqamini kiriting!','error'); return; }
+    toast('Qabul so\'rovi yuborildi! Tez orada bog\'lanamiz.','success');
+}
+
+/* =========== TOAST =========== */
+function toast(msg, type='') {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast show '+type;
+    setTimeout(()=>t.className='toast', 3000);
+}
+
+/* =========== INIT =========== */
+window.onload = () => {
+    filterDocs();
+    renderMeds();
+    switchEmTab(document.querySelector('.em-tab'), 'yurak');
+    document.getElementById('stat-docs').textContent = doctors.length;
+};
+</script>
+</body>
+</html>
